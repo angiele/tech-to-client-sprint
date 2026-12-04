@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech-to-Client Sprint | Tiếng Anh IT Thực Chiến cho Dev, QA, BA</title>
+  <meta name="description" content="48 giờ thực chiến giúp Dev, QA, BA nắm công thức giải thích Bug, API, luồng Test trong 2 ngày để nói là khách Tây hiểu ngay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange-500: #F97316;
+      --orange-600: #EA580C;
+      --orange-700: #C2410C;
+      --orange-50: #FFF7ED;
+      --orange-100: #FFEDD5;
+      --orange-200: #FED7AA;
+      --orange-300: #FDBA74;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --green-50: #F0FDF4;
+      --green-200: #BBF7D0;
+      --green-800: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F1F5F9;
+      color: var(--slate-900);
+      line-height: 1.6;
+      font-size: 15px;
+      padding-bottom: 76px; /* chừa chỗ cho thanh nút sticky dưới cùng */
+    }
+
+    /* Container chuẩn mobile-first, đẹp gọn trên cả desktop */
+    .page-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+      min-height: 100vh;
+    }
+
+    /* 1. Top Sticky Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--slate-800);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .dot-orange {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--orange-500);
+      display: inline-block;
+      box-shadow: 0 0 8px rgba(249, 115, 22, 0.8);
+    }
+
+    .pill-green {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34D399;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 2. Hero Section */
+    .hero {
+      background: linear-gradient(180deg, var(--orange-50) 0%, #FFFFFF 100%);
+      padding: 28px 20px 32px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .audience-badge {
+      display: inline-block;
+      background: var(--orange-100);
+      color: var(--orange-700);
+      border: 1px solid var(--orange-300);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 27px;
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 14px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero h1 span {
+      color: var(--orange-600);
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--slate-700);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .sprint-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--orange-200);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.08);
+    }
+
+    .sprint-label {
+      color: var(--orange-600);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .sprint-desc {
+      color: var(--slate-900);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .hero-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 10px;
+    }
+
+    /* Generic Sections */
+    .section {
+      padding: 32px 20px;
+    }
+
+    .section-gray {
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .sec-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--orange-600);
+      background: var(--orange-50);
+      border: 1px solid var(--orange-200);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.32;
+      margin-bottom: 8px;
+    }
+
+    .sec-title span {
+      color: var(--orange-600);
+    }
+
+    .sec-sub {
+      font-size: 14px;
+      color: var(--slate-600);
+      margin-bottom: 20px;
+    }
+
+    /* 3. Video Intro Box */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--slate-900);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--orange-300);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #FFFFFF;
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--orange-500);
+      color: #FFFFFF;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 4px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.22);
+    }
+
+    .video-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .video-hint {
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    /* 4. Pain Points */
+    .pain-card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--orange-500);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .pain-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 5px;
+    }
+
+    .pain-desc {
+      font-size: 13.5px;
+      color: var(--slate-600);
+    }
+
+    /* 5. Roadmap 48h */
+    .day-card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .day-badge {
+      display: inline-block;
+      background: var(--slate-900);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .day-badge.orange {
+      background: var(--orange-600);
+    }
+
+    .day-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+      line-height: 1.38;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      font-size: 13.5px;
+      color: var(--slate-700);
+      padding-left: 22px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .check-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--orange-600);
+      font-weight: 900;
+    }
+
+    /* 6. 4 Resources Grid + Interactive Preview */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .res-card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .res-card:hover {
+      border-color: var(--orange-500);
+      transform: translateY(-2px);
+    }
+
+    .res-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange-600);
+      margin-bottom: 5px;
+    }
+
+    .res-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .res-desc {
+      font-size: 12px;
+      color: var(--slate-500);
+      line-height: 1.48;
+    }
+
+    .res-tap {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange-600);
+    }
+
+    /* 7. Comparison Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+      font-size: 13px;
+    }
+
+    .comp-table th {
+      padding: 12px 10px;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .comp-table th.col-old {
+      background: var(--slate-100);
+      color: var(--slate-600);
+      width: 47%;
+    }
+
+    .comp-table th.col-new {
+      background: var(--orange-600);
+      color: #FFFFFF;
+      width: 53%;
+    }
+
+    .comp-table td {
+      padding: 11px 10px;
+      border-top: 1px solid var(--slate-200);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+
+    .comp-table td.td-old {
+      color: var(--slate-500);
+      background: #FAFAFA;
+    }
+
+    .comp-table td.td-new {
+      color: var(--slate-900);
+      font-weight: 600;
+      background: var(--orange-50);
+    }
+
+    /* 8. Mentor Card */
+    .mentor-card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .mentor-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--orange-100);
+      border: 2px solid var(--orange-500);
+      color: var(--orange-600);
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mentor-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .mentor-role {
+      font-size: 12.5px;
+      color: var(--orange-600);
+      font-weight: 700;
+    }
+
+    /* 9. Single Feedback Box */
+    .fb-box {
+      background: #FFFFFF;
+      border: 2px dashed var(--orange-300);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .fb-box img {
+      max-width: 100%;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .fb-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--orange-600);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .fb-quote {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--slate-700);
+      margin-bottom: 8px;
+    }
+
+    .fb-note {
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    /* 10. Pricing Card */
+    .price-card {
+      background: #FFFFFF;
+      border: 2px solid var(--orange-500);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.12);
+    }
+
+    .price-top-badge {
+      display: inline-block;
+      background: var(--orange-600);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .price-old {
+      font-size: 14.5px;
+      color: var(--slate-400);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .price-now {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--orange-600);
+      line-height: 1.15;
+      margin: 4px 0 14px;
+    }
+
+    .guarantee-box {
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--green-800);
+      margin: 16px 0;
+      line-height: 1.5;
+    }
+
+    /* 11. Registration Form & Bank Info */
+    .form-card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 20px 18px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--orange-500);
+      background: #FFFFFF;
+    }
+
+    .bank-box {
+      background: var(--orange-50);
+      border: 1.5px solid var(--orange-200);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--slate-700);
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--orange-200);
+    }
+
+    .bank-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .copy-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--orange-300);
+      color: var(--orange-700);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--orange-100);
+    }
+
+    .success-banner {
+      display: none;
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      color: var(--green-800);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* 12. FAQ Accordion */
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 16px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      color: var(--orange-600);
+      font-size: 18px;
+      font-weight: 800;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
+    /* 13. Footer */
+    .footer {
+      background: var(--slate-900);
+      color: #CBD5E1;
+      padding: 28px 20px 32px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+
+    .footer-brand {
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .footer-sub {
+      color: var(--slate-400);
+      margin-bottom: 12px;
+    }
+
+    .footer-copy {
+      color: var(--slate-500);
+      font-size: 11.5px;
+      border-top: 1px solid var(--slate-800);
+      padding-top: 14px;
+    }
+
+    /* Bottom Sticky CTA Bar */
+    .sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--slate-200);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .sticky-price-label {
+      font-size: 11px;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .sticky-price-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--orange-600);
+      line-height: 1.1;
+    }
+
+    .sticky-btn {
+      background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    }
+
+    /* Modal Preview cho 4 Mẫu Tài Liệu */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 22px 20px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange-600);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+      padding-right: 28px;
+    }
+
+    .modal-content {
+      font-size: 13.5px;
+      color: var(--slate-700);
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--slate-900);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 380px) {
+      .res-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+
+    <!-- 1. TOP STICKY BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot-orange"></span>
+        <span>Tiếng Anh IT Thực Chiến</span>
+      </div>
+      <div class="pill-green">● Giới hạn 6–8 HV/lớp</div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+      <div class="audience-badge">Dành riêng cho Dev, QA, BA (1–5 năm kinh nghiệm)</div>
+      <h1>Làm 10 Phần, Nói Được 2 Phần – Rồi Nhìn Đứa Giỏi Kém Mình Được <span>Tăng Lương Trước.</span></h1>
+      <p class="hero-sub">
+        Trong ngành phần mềm, khách không hiểu bạn nói gì thì coi như bạn chưa làm. Nắm công thức giải thích Bug, API, luồng Test trong 2 ngày để nói là khách hiểu ngay, mở đường lên Senior và dự án Global.
+      </p>
+      <div class="sprint-box">
+        <div class="sprint-label">⚡ TECH-TO-CLIENT SPRINT</div>
+        <div class="sprint-desc">48 Giờ Thực Chiến • 2 Buổi Zoom Live (90p) • Chấm Sửa 1-1 Bài Nói Thật</div>
+      </div>
+      <a class="btn-primary" href="#pricing">Giữ Suất Học 2 Ngày (490.000đ) →</a>
+      <div class="hero-note">Giới hạn 6–8 người/lớp • Tặng kèm chấm sửa 1-1 bài nói thật</div>
+    </section>
+
+    <!-- 3. VIDEO GIỚI THIỆU -->
+    <section class="section">
+      <div class="sec-tag">Video giới thiệu 2 phút</div>
+      <h2 class="sec-title">Nghe thử cách mình <span>nói chuyện với khách Tây</span> cho dễ hiểu</h2>
+      <p class="sec-sub">Không cần giọng chuẩn Mỹ, không cần từ vựng hoa mỹ — chỉ cần nói đúng ý để khách gật đầu ngay trong cuộc họp.</p>
+
+      <!-- THAY VIDEO GIỚI THIỆU TẠI ĐÂY: Xóa 3 dòng placeholder bên trong .video-wrapper và dán mã <iframe> YouTube/Vimeo hoặc thẻ <video> của bạn vào -->
+      <div class="video-wrapper">
+        <div class="play-circle">▶</div>
+        <div class="video-title">KHUNG GẮN VIDEO GIỚI THIỆU CỦA BẠN</div>
+        <div class="video-hint">(Dán iframe YouTube / Vimeo hoặc file MP4 tại đây)</div>
+      </div>
+    </section>
+
+    <!-- 4. NỖI ĐAU DÂN IT -->
+    <section class="section section-gray">
+      <div class="sec-tag">Có phải bạn đang dính mấy cảnh này?</div>
+      <h2 class="sec-title">Code chạy mượt, bắt bug cực bén — nhưng cứ <span>bật mic là đứng hình</span></h2>
+      <p class="sec-sub">Đọc thử xem có giống 90% anh em Dev, QA, BA đi làm dự án nước ngoài không nhé:</p>
+
+      <div class="pain-card">
+        <div class="pain-title">1. Trong đầu hiểu rõ 100%, mà mở miệng ra không biết ráp câu sao</div>
+        <div class="pain-desc">Biết rõ lỗi ở API nào, impact tới đâu, nhưng tới lúc giải thích cho khách lại cứ "uhm... because... system error..." xong phải nhờ BA hay PM nói hộ.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-title">2. Họp Daily chỉ cầu trời khách đừng hỏi vặn thêm</div>
+        <div class="pain-desc">Đọc báo cáo chuẩn bị sẵn thì được, nhưng hễ khách hỏi sâu kiểu "Why did it take 2 days?" hay "What's the root cause?" là tim đập chân run, cứng họng.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-title">3. Làm hộc bơ nhưng người nói khéo lại được sếp nhớ mặt</div>
+        <div class="pain-desc">Tới kỳ review lương, đứa code bình thường nhưng trình bày rõ ràng, tự tin nói chuyện với khách lại lên Senior trước. Rất ức nhưng không cãi được.</div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-title">4. Học trung tâm mãi vẫn không đem vô cuộc họp xài được</div>
+        <div class="pain-desc">Toàn học giao tiếp du lịch, thời tiết, đặt phòng khách sạn — tới lúc vô Sprint Review hay Demo sản phẩm thì chẳng áp dụng được chữ nào.</div>
+      </div>
+    </section>
+
+    <!-- 5. LỘ TRÌNH 48 GIỜ -->
+    <section class="section">
+      <div class="sec-tag">Lộ trình 48 giờ thực chiến</div>
+      <h2 class="sec-title">Không học lan man. Đúng <span>2 buổi Zoom + Chấm sửa 1-1</span> để dùng ngay thứ 2</h2>
+      <p class="sec-sub">Học xong cuối tuần, sáng thứ 2 vô họp Daily / Demo là lôi khung câu ra xài liền.</p>
+
+      <div class="day-card">
+        <div class="day-badge">NGÀY 1 • ZOOM LIVE 90 PHÚT</div>
+        <div class="day-title">Khung giải thích Tech-to-Client (Nói ngắn, gọn, khách hiểu ngay)</div>
+        <ul class="check-list">
+          <li>Công thức 3 bước giải thích Bug, Root Cause, luồng API và Test Case không bị rối chữ.</li>
+          <li>Cách biến câu tiếng Việt dài dòng trong đầu thành câu tiếng Anh IT ngắn gọn, tự nhiên.</li>
+          <li>Thực hành nói trực tiếp tình huống thật ngay trong lớp (nhóm nhỏ 6–8 người nên ai cũng được gọi).</li>
+        </ul>
+      </div>
+
+      <div class="day-card">
+        <div class="day-badge orange">NGÀY 2 • ZOOM LIVE 90 PHÚT</div>
+        <div class="day-title">Xử lý câu hỏi xoáy &amp; Phản biện tự tin trong cuộc họp</div>
+        <ul class="check-list">
+          <li>Bộ câu "câu giờ lịch sự" khi khách hỏi bất ngờ để có 3 giây suy nghĩ mà không bị đơ.</li>
+          <li>Cách báo delay, báo blocker, từ chối scope creep một cách chuyên nghiệp, không mất lòng.</li>
+          <li>Sửa lỗi phát âm "chết người" của dân IT Việt khiến khách nghe không ra (dù bạn nói đúng từ).</li>
+        </ul>
+      </div>
+
+      <div class="day-card">
+        <div class="day-badge">SAU BUỔI HỌC • CHẤM SỬA 1-1</div>
+        <div class="day-title">Gửi bài nói thật của dự án bạn → Nhận feedback chi tiết 1-1</div>
+        <ul class="check-list">
+          <li>Bạn quay/thu âm 1 bài báo cáo hoặc giải thích task thật ở công ty gửi riêng cho mình.</li>
+          <li>Mình chấm từng câu, sửa phát âm và gợi ý cách diễn đạt chuẩn hơn để bạn đem đi họp luôn.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 4 BỘ TÀI LIỆU ĐI KÈM -->
+    <section class="section section-gray">
+      <div class="sec-tag">Quà tặng kèm trong khóa</div>
+      <h2 class="sec-title">Nhận trọn bộ <span>4 mẫu tài liệu thực chiến</span> dùng cả năm</h2>
+      <p class="sec-sub">Tất cả đều viết sẵn theo đúng ngữ cảnh Dev, QA, BA — bấm vào từng thẻ để xem trước chi tiết.</p>
+
+      <div class="res-grid">
+        <div class="res-card" onclick="openResource(0)">
+          <div class="res-num">MẪU #01</div>
+          <div class="res-title">Phao Cứu Sinh 3 Giây Trong Cuộc Họp</div>
+          <div class="res-desc">30+ mẫu câu chữa cháy khi bí từ, nghe không rõ hoặc cần check lại trước khi trả lời.</div>
+          <span class="res-tap">Xem trước →</span>
+        </div>
+
+        <div class="res-card" onclick="openResource(1)">
+          <div class="res-num">MẪU #02</div>
+          <div class="res-title">Khung Giải Thích Bug / API / Luồng Test</div>
+          <div class="res-desc">Template điền-vào-chỗ-trống giúp bạn nói mạch lạc từ nguyên nhân tới hướng xử lý.</div>
+          <span class="res-tap">Xem trước →</span>
+        </div>
+
+        <div class="res-card" onclick="openResource(2)">
+          <div class="res-num">MẪU #03</div>
+          <div class="res-title">Checklist Phát Âm Từ Khóa IT Hay Sai</div>
+          <div class="res-desc">50+ từ dân IT hay đọc sai khiến khách ngơ ngác (cache, archive, hierarchy, queue...).</div>
+          <span class="res-tap">Xem trước →</span>
+        </div>
+
+        <div class="res-card" onclick="openResource(3)">
+          <div class="res-num">MẪU #04</div>
+          <div class="res-title">Bộ Prompt AI Luyện Nói Theo Dự Án</div>
+          <div class="res-desc">Biến AI thành khách hàng khó tính để tự tập phản xạ 15 phút mỗi ngày sau khóa học.</div>
+          <span class="res-tap">Xem trước →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SO SÁNH -->
+    <section class="section">
+      <div class="sec-tag">Khác gì với cách học cũ?</div>
+      <h2 class="sec-title">So sánh nhanh trước khi bạn <span>xuống tiền</span></h2>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th class="col-old">Học đại trà / Tự bơi</th>
+            <th class="col-new">Tech-to-Client Sprint</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-old">Học chủ đề chung chung (du lịch, ăn uống), vô dự án không xài được.</td>
+            <td class="td-new">100% tình huống thật của Dev, QA, BA: Daily, Bug, API, Demo, Blocker.</td>
+          </tr>
+          <tr>
+            <td class="td-old">Lớp đông 20–30 người, ngồi nghe là chính, ít được mở mic.</td>
+            <td class="td-new">Giới hạn 6–8 người/lớp, thực hành trực tiếp và sửa ngay tại chỗ.</td>
+          </tr>
+          <tr>
+            <td class="td-old">Học xong để đó, không ai sửa bài nói thực tế của bạn.</td>
+            <td class="td-new">Chấm sửa 1-1 bài nói từ chính task thật bạn đang làm ở công ty.</td>
+          </tr>
+          <tr>
+            <td class="td-old">Tốn 5–10 triệu và vài tháng vẫn sợ họp với khách.</td>
+            <td class="td-new">Chỉ 490.000đ trong 2 ngày cuối tuần — thứ 2 vô họp thấy khác liền.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8. GIẢNG VIÊN -->
+    <section class="section section-gray">
+      <div class="sec-tag">Ai sẽ kèm bạn?</div>
+      <h2 class="sec-title">Người từng <span>run cầm cập mỗi lần họp với Tây</span> giống hệt bạn</h2>
+
+      <div class="mentor-card">
+        <div class="mentor-top">
+          <!-- THAY ẢNH CÁ NHÂN TẠI ĐÂY: Thay chữ NL bằng <img src="link-anh-cua-ban.jpg" alt="Ngân Lê" /> -->
+          <div class="avatar">NL</div>
+          <div>
+            <div class="mentor-name">Ngân Lê</div>
+            <div class="mentor-role">Senior Business Analyst • @NgânLê-TiếngAnhIT</div>
+          </div>
+        </div>
+        <ul class="check-list">
+          <li>Làm việc trực tiếp nhiều năm trong ngành phần mềm, chuyên làm cầu nối giữa team Dev/QA và khách hàng quốc tế.</li>
+          <li>Từng tự cày tiếng Anh từ con số 0 để vượt qua nỗi sợ nói chuyện với khách và phỏng vấn vào các dự án Global.</li>
+          <li>Phong cách dạy thực tế, thẳng vào việc — chỉ dạy đúng những gì giúp bạn nói cho khách hiểu và bảo vệ được công sức của mình.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. SECTION FEEDBACK (CHỈ GIỮ ĐÚNG 1 KHUNG) -->
+    <section class="section">
+      <div class="sec-tag">Học viên nói gì?</div>
+      <h2 class="sec-title">Chia sẻ thực tế từ <span>anh em trong ngành</span></h2>
+
+      <!-- THAY ẢNH / NỘI DUNG FEEDBACK TẠI ĐÂY: Bạn có thể thay nội dung bên trong .fb-box bằng thẻ <img src="feedback.jpg" alt="Feedback học viên" /> -->
+      <div class="fb-box">
+        <div class="fb-tag">★ KHUNG GẮN 1 FEEDBACK CỦA BẠN</div>
+        <div class="fb-quote">"Chèn ảnh chụp màn hình tin nhắn hoặc 1 đoạn nhận xét của học viên vào đúng vị trí này."</div>
+        <div class="fb-note">(Đã lược bỏ toàn bộ các mục video feedback theo đúng yêu cầu)</div>
+      </div>
+    </section>
+
+    <!-- 10. BẢNG HỌC PHÍ -->
+    <section class="section section-gray" id="pricing">
+      <div class="sec-tag">Học phí ưu đãi</div>
+      <h2 class="sec-title">Đầu tư bằng <span>1 bữa đi nhậu</span> — đổi lấy sự tự tin cả năm đi làm</h2>
+
+      <div class="price-card">
+        <div class="price-top-badge">🔥 ƯU ĐÃI ĐĂNG KÝ SỚM (GIỚI HẠN 6–8 SUẤT)</div>
+        <div class="price-old">Học phí gốc: 590.000đ</div>
+        <div class="price-now">490.000đ</div>
+        <ul class="check-list">
+          <li>2 buổi Zoom Live thực chiến (90 phút/buổi) vào cuối tuần</li>
+          <li>Chấm sửa 1-1 bài nói thật từ chính dự án bạn đang làm</li>
+          <li>Trọn bộ 4 tài liệu thực chiến + Prompt AI luyện nói trọn đời</li>
+          <li>Record xem lại không giới hạn nếu lỡ bận đột xuất</li>
+        </ul>
+        <div class="guarantee-box">
+          <strong>Cam kết đồng hành:</strong> Nếu bạn tham gia đủ 2 buổi và nộp bài tập mà vẫn chưa tự tin khi giải thích task của mình, mình hỗ trợ chấm sửa thêm miễn phí cho tới khi bạn nói trôi chảy.
+        </div>
+        <a class="btn-primary" href="#register">Đăng Ký Giữ Suất Ngay (490.000đ) →</a>
+      </div>
+    </section>
+
+    <!-- 11. FORM ĐĂNG KÝ & CHUYỂN KHOẢN -->
+    <section class="section" id="register">
+      <div class="sec-tag">Đăng ký giữ chỗ</div>
+      <h2 class="sec-title">Điền thông tin để <span>khóa suất 490.000đ</span></h2>
+
+      <div class="form-card">
+        <form id="regForm">
+          <div class="field-group">
+            <label class="field-label" for="fullname">Họ và tên của bạn *</label>
+            <input class="form-input" id="fullname" type="text" placeholder="Ví dụ: Nguyễn Minh Tuấn" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="zalo">Số Zalo để nhận link Zoom &amp; tài liệu *</label>
+            <input class="form-input" id="zalo" type="tel" placeholder="Ví dụ: 09xx xxx xxx" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="role">Vị trí hiện tại của bạn *</label>
+            <select class="form-select" id="role" required>
+              <option value="Dev">Developer (Frontend / Backend / Fullstack / Mobile)</option>
+              <option value="QA">QA / QC / Tester</option>
+              <option value="BA">Business Analyst (BA)</option>
+              <option value="Khác">Vị trí IT khác (PM / DevOps / Data...)</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" type="submit">Xác Nhận Giữ Suất Học →</button>
+        </form>
+
+        <div class="success-banner" id="successBanner">
+          ✅ Đã ghi nhận thông tin giữ suất! Bạn chuyển khoản theo thông tin bên dưới và chụp biên lai gửi Zalo để nhận ngay bộ tài liệu chuẩn bị trước buổi học nhé.
+        </div>
+
+        <!-- THAY THÔNG TIN NGÂN HÀNG CỦA BẠN TẠI ĐÂY -->
+        <div class="bank-box">
+          <div style="font-weight: 800; color: var(--slate-900); margin-bottom: 6px;">Thông tin chuyển khoản giữ suất (490.000đ):</div>
+          <div class="bank-row">
+            <span>Ngân hàng:</span>
+            <strong>[Tên Ngân Hàng của bạn]</strong>
+          </div>
+          <div class="bank-row">
+            <span>Số tài khoản:</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <strong id="stkText">0123456789</strong>
+              <button type="button" class="copy-btn" onclick="copyText('stkText', 'Đã copy số tài khoản!')">Copy</button>
+            </div>
+          </div>
+          <div class="bank-row">
+            <span>Chủ tài khoản:</span>
+            <strong>[HỌ TÊN CHỦ TK]</strong>
+          </div>
+          <div class="bank-row">
+            <span>Nội dung CK:</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <strong id="noteText">SPRINT + Số Zalo</strong>
+              <button type="button" class="copy-btn" onclick="copyText('noteText', 'Đã copy nội dung chuyển khoản!')">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ -->
+    <section class="section section-gray">
+      <div class="sec-tag">Giải đáp thắc mắc</div>
+      <h2 class="sec-title">Mấy câu anh em hay hỏi <span>trước khi đăng ký</span></h2>
+
+      <div class="faq-item open">
+        <button class="faq-btn" type="button" onclick="toggleFaq(this)">
+          <span>1. Tiếng Anh mình hơi yếu, hay bị bí từ thì có theo kịp không?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          Theo kịp thoải mái nhé. Khóa này không bắt bạn nói từ vựng cao siêu, mà dạy công thức dùng chính những từ đơn giản bạn đã biết để ráp câu nói rõ ý nhất.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" onclick="toggleFaq(this)">
+          <span>2. Học vào khung giờ nào? Bận đột xuất có xem lại được không?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          Lớp học 2 buổi cuối tuần (90 phút/buổi) để không đụng giờ làm. Nếu bạn bận đột xuất vẫn có video record xem lại không giới hạn và vẫn được chấm sửa 1-1 bài nói đầy đủ.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" onclick="toggleFaq(this)">
+          <span>3. Tại sao lớp chỉ nhận 6–8 người thôi?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          Vì mình muốn ai vô lớp cũng được bật mic thực hành trực tiếp và mình đủ thời gian chấm sửa kỹ 1-1 cho từng người, chứ không mở lớp đông để ngồi nghe chay.
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">Tiếng Anh IT Thực Chiến • Tech-to-Client Sprint</div>
+      <!-- THAY SỐ ZALO CỦA BẠN TẠI ĐÂY -->
+      <div class="footer-sub">Hỗ trợ nhanh qua Zalo: [Số Zalo của bạn] • YouTube: @NgânLê-TiếngAnhIT</div>
+      <div class="footer-copy">© 2026 Ngân Lê – Tiếng Anh IT Thực Chiến. All rights reserved.</div>
+    </footer>
+
+  </div>
+
+  <!-- STICKY BOTTOM CTA BAR -->
+  <div class="sticky-bottom">
+    <div>
+      <div class="sticky-price-label">Ưu đãi giới hạn 6–8 suất</div>
+      <div class="sticky-price-val">490.000đ</div>
+    </div>
+    <a class="sticky-btn" href="#register">Giữ Suất Ngay →</a>
+  </div>
+
+  <!-- MODAL XEM TRƯỚC 4 MẪU TÀI LIỆU -->
+  <div class="modal-backdrop" id="resourceModal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" type="button" onclick="closeModal(null, true)">×</button>
+      <div class="modal-tag" id="mTag"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-content" id="mContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO COPY -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const resources = [
+      {
+        tag: "MẪU #01 • TẶNG KÈM TRONG KHÓA",
+        title: "Phao Cứu Sinh 3 Giây Trong Cuộc Họp",
+        content: "Tổng hợp 30+ mẫu câu ngắn gọn giúp bạn câu giờ lịch sự khi khách hỏi bất ngờ, xin nhắc lại mà không ngại, hoặc hẹn kiểm tra lại log rồi báo sau (Ví dụ: 'Let me double-check the logs and get back to you right after this call.')."
+      },
+      {
+        tag: "MẪU #02 • TẶNG KÈM TRONG KHÓA",
+        title: "Khung Giải Thích Bug / API / Luồng Test",
+        content: "Template 3 bước (Context → Root Cause → Action/ETA) viết sẵn cho Dev, QA và BA. Chỉ cần điền tên module hoặc lỗi của dự án bạn vào là nói mạch lạc trong vòng 45 giây."
+      },
+      {
+        tag: "MẪU #03 • TẶNG KÈM TRONG KHÓA",
+        title: "Checklist Phát Âm Từ Khóa IT Hay Sai",
+        content: "Danh sách 50+ từ chuyên ngành dân IT Việt hay phát âm nhầm (cache, archive, hierarchy, queue, suite, schema, deprecated...) kèm phiên âm dễ đọc để khách nghe một lần là hiểu."
+      },
+      {
+        tag: "MẪU #04 • TẶNG KÈM TRONG KHÓA",
+        title: "Bộ Prompt AI Luyện Nói Theo Dự Án",
+        content: "Các mẫu prompt cài sẵn để biến ChatGPT/Gemini thành khách hàng khó tính hỏi vặn về chính task bạn đang làm — giúp bạn tự luyện phản xạ 15 phút/ngày sau khi kết thúc 2 ngày Sprint."
+      }
+    ];
+
+    function openResource(idx) {
+      const r = resources[idx];
+      document.getElementById("mTag").textContent = r.tag;
+      document.getElementById("mTitle").textContent = r.title;
+      document.getElementById("mContent").textContent = r.content;
+      document.getElementById("resourceModal").classList.add("show");
+    }
+
+    function closeModal(e, force) {
+      if (force || e.target.id === "resourceModal") {
+        document.getElementById("resourceModal").classList.remove("show");
+      }
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle("open");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(elId, msg) {
+      const text = document.getElementById(elId).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    }
+
+    // Tự động cập nhật nội dung chuyển khoản khi gõ số Zalo
+    const zaloInput = document.getElementById("zalo");
+    const noteText = document.getElementById("noteText");
+    zaloInput.addEventListener("input", () => {
+      const val = zaloInput.value.replace(/\s+/g, "");
+      noteText.textContent = val ? ("SPRINT " + val) : "SPRINT + Số Zalo";
+    });
+
+    // Xử lý submit form
+    document.getElementById("regForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("successBanner").style.display = "block";
+      showToast("Đã ghi nhận giữ suất! Mời bạn chuyển khoản bên dưới.");
+    });
+  </script>
+</body>
+</html>
